@@ -47,7 +47,6 @@
 リポジトリのルートディレクトリから以下を実行します。
 
 ```bash
-cd 2026winter/tools/mylist-automation
 npm ci
 ```
 
@@ -81,6 +80,7 @@ npm ci
 異なるグループに所属する同一動画は除外されません。
 
 サンプルデータは `data/videos.example.json` にあります。
+重複除外機能の動作確認用として、同一グループ内に意図的に重複した動画IDを含めています。
 サンプルの動画IDは動作確認用であり、実在する動画であることは保証していません。
 
 ## 使用方法
@@ -192,7 +192,7 @@ npm run recover -- "logs/checkpoint-<timestamp>.json"
 ## ディレクトリ構成
 
 ```text
-mylist-automation/
+hontono-utaite-mylist-automation/
 ├── data/
 │   └── videos.example.json
 ├── src/
