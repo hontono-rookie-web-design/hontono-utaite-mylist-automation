@@ -1,0 +1,47 @@
+name: CI
+
+# mainブランチへのPull Requestおよびpush時に実行する。
+# Draft PRがレビュー可能になった場合にも実行する。
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+    branches:
+      - main
+  push:
+    branches:
+      - main
+
+# リポジトリの読み取りに必要な最小限の権限を付与する。
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Test and Type Check
+
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      # リポジトリのコードを取得する。
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      # Node.js 24の実行環境を構築する。
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+
+      # lockfileに基づいて依存関係をインストールする。
+      - name: Install dependencies
+        run: npm ci
+
+      # 自動テストを実行する。
+      - name: Run tests
+        run: npm test
+
+      # TypeScriptの型チェックを実行する。
+      - name: Type check
+        run: npm run typecheck

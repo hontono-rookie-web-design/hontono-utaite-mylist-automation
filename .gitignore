@@ -8,3 +8,8 @@
 # Generated files
 /dist/
 /logs/
+
+# Environment variables
+.env
+.env.*
+!.env.example

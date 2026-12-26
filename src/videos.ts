@@ -49,11 +49,15 @@ export async function loadVideos(filePath: string): Promise<Video[]> {
 
 /**
  * 同一グループ内の重複動画を除外する。
+ *
+ * グループと動画IDの組み合わせで重複を判定する。
+ * 異なるグループに所属する同一動画は保持する。
  */
 export function removeDuplicateVideos(videos: Video[]): Video[] {
   const seen = new Set<string>();
 
   return videos.filter((video) => {
+    // グループと動画IDの組み合わせを一意のキーとする。
     const key = JSON.stringify([video.group, video.videoId]);
 
     if (seen.has(key)) {
