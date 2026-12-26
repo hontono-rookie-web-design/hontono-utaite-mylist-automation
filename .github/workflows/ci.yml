@@ -1,8 +1,10 @@
 name: CI
 
 # mainブランチへのPull Requestおよびpush時に実行する。
+# Draft PRがレビュー可能になった場合にも実行する。
 on:
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
     branches:
       - main
   push:

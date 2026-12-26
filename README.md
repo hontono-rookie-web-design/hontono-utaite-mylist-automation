@@ -192,7 +192,7 @@ npm run recover -- "logs/checkpoint-<timestamp>.json"
 ## ディレクトリ構成
 
 ```text
-hontono-utaite-mylist-automation/
+mylist-automation/
 ├── data/
 │   └── videos.example.json
 ├── src/
